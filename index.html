@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cambridge C1 Advanced (CAE) | Reading & Use of English</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Academic UI Custom Styles */
+        :root {
+            --oxford-blue: #002147;
+            --crimson: #8a1538;
+            --parchment: #FDFBF7;
+            --text-dark: #1a1a1a;
+            --highlight: #f0ebd8;
+        }
+
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: var(--parchment);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .academic-border {
+            border: 4px double var(--oxford-blue);
+        }
+
+        .header-bg {
+            background-color: var(--oxford-blue);
+            color: white;
+            border-bottom: 4px solid var(--crimson);
+        }
+
+        .section-title {
+            background-color: #e6edf2;
+            border-left: 6px solid var(--oxford-blue);
+            padding: 12px 20px;
+            margin: 2.5rem 0 1.5rem 0;
+            color: var(--oxford-blue);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: bold;
+        }
+
+        .drop-cap:first-letter {
+            float: left;
+            font-size: 3.5rem;
+            line-height: 0.8;
+            padding-top: 4px;
+            padding-right: 8px;
+            padding-left: 0;
+            color: var(--oxford-blue);
+            font-weight: bold;
+        }
+
+        /* Input Styling for Cloze & Transformation */
+        .gap-input {
+            border: none;
+            border-bottom: 2px solid var(--oxford-blue);
+            background: rgba(255, 255, 255, 0.6);
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 1.1rem;
+            text-align: center;
+            width: 140px;
+            outline: none;
+            margin: 0 4px;
+            transition: all 0.3s;
+            font-weight: bold;
+            color: var(--crimson);
+            text-transform: uppercase;
+        }
+        
+        .gap-input.long {
+            width: 320px;
+            text-align: left;
+            padding-left: 8px;
+            text-transform: none; /* Only upper for Parts 2 & 3 usually, but keeping consistent UI */
+        }
+
+        .gap-input:focus {
+            border-bottom-color: var(--crimson);
+            background: var(--highlight);
+        }
+
+        /* Radio Buttons for MCQs */
+        .mcq-option {
+            display: flex;
+            align-items: center;
+            padding: 10px 14px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s;
+            background-color: white;
+        }
+        .mcq-option:hover {
+            background-color: #f8f9fa;
+            border-color: var(--oxford-blue);
+        }
+        .mcq-option input[type="radio"] {
+            margin-right: 12px;
+            transform: scale(1.3);
+            accent-color: var(--oxford-blue);
+        }
+
+        .reading-text {
+            background-color: #ffffff;
+            border: 1px solid #d1d5db;
+            padding: 2rem;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.02);
+            text-align: justify;
+            font-size: 1.125rem;
+        }
+
+        /* Custom Table for Part 3 */
+        .word-formation-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .word-formation-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .word-formation-table tr:nth-child(even) {
+            background-color: #f9fafb;
+        }
+
+        /* Modal Styles */
+        #results-modal {
+            background: rgba(0, 33, 71, 0.85);
+            backdrop-filter: blur(5px);
+        }
+        
+        .progress-bar-bg {
+            background-color: #e2e8f0;
+            border-radius: 9999px;
+            height: 1.25rem;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            transition: width 1s ease-in-out;
+        }
+
+        @keyframes pulse-alert {
+            0%, 100% { color: white; transform: scale(1); }
+            50% { color: #ff9999; transform: scale(1.05); }
+        }
+        .timer-alert {
+            animation: pulse-alert 1s infinite;
+            background-color: var(--crimson) !important;
+            border-color: white !important;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center">
+
+    <!-- Start Screen -->
+    <div id="start-screen" class="fixed inset-0 flex items-center justify-center bg-[var(--parchment)] z-50 p-4">
+        <div class="max-w-3xl bg-white p-12 academic-border shadow-2xl text-center relative overflow-hidden">
+            <!-- Decorative corner -->
+            <div class="absolute top-0 right-0 w-32 h-32 bg-[var(--oxford-blue)] transform translate-x-16 -translate-y-16 rotate-45"></div>
+            
+            <h1 class="text-4xl font-bold text-[var(--oxford-blue)] mt-4 tracking-wider">CAMBRIDGE C1 ADVANCED</h1>
+            <h2 class="text-2xl text-[var(--crimson)] font-semibold mt-2 mb-6">Reading and Use of English - Sample Paper 1</h2>
+            
+            <div class="bg-gray-50 border border-gray-300 p-8 text-left text-lg mb-8 mx-auto shadow-inner text-gray-800">
+                <p class="mb-3 font-bold border-b border-gray-300 pb-2">EXAMINATION PROTOCOL:</p>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li><strong>Time Limit:</strong> 40 minutes (Accelerated Pre-Test Format).</li>
+                    <li><strong>Total Items:</strong> 50 Questions (Parts 1-5).</li>
+                    <li><strong>Format:</strong> All answers must be entered directly on this digital paper.</li>
+                    <li><strong>Grading:</strong> Upon completion, an automated pedagogical report and 2-month lesson plan will be generated as a Word document.</li>
+                </ul>
+            </div>
+            
+            <div class="flex flex-col items-center gap-5">
+                <input type="text" id="candidate-name" placeholder="Candidate Full Name" class="border-b-2 border-gray-400 p-3 w-80 text-center font-bold text-xl focus:border-[var(--oxford-blue)] outline-none bg-transparent transition-colors" required>
+                <button onclick="startExam()" class="bg-[var(--oxford-blue)] hover:bg-blue-900 text-white font-bold py-4 px-12 text-xl transition-all shadow-lg border border-transparent hover:border-yellow-500 rounded">
+                    COMMENCE EXAMINATION
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Timer Header -->
+    <header id="exam-header" class="w-full header-bg py-3 px-8 sticky top-0 z-40 hidden flex justify-between items-center shadow-lg">
+        <div>
+            <h1 class="text-xl font-bold tracking-widest uppercase">C1 Advanced: Reading & Use of English</h1>
+            <p class="text-sm text-gray-300 italic">Candidate: <span id="display-name" class="font-bold text-white"></span></p>
+        </div>
+        <div id="timer-box" class="bg-white text-[var(--oxford-blue)] px-6 py-2 rounded shadow-inner flex flex-col items-center border-2 border-gray-300 transition-all duration-300">
+            <span class="text-xs font-bold uppercase tracking-widest text-gray-500">Time Remaining</span>
+            <span id="timer-display" class="text-3xl font-bold font-mono tracking-wider">40:00</span>
+        </div>
+    </header>
+
+    <!-- Main Exam Content -->
+    <main id="exam-content" class="w-full max-w-5xl bg-white my-10 p-12 academic-border shadow-2xl hidden">
+        <form id="exam-form" autocomplete="off">
+
+            <!-- PART 1 -->
+            <section class="mb-16">
+                <div class="section-title text-2xl">PART 1: Multiple-Choice Cloze</div>
+                <p class="italic mb-6 text-lg text-gray-700">For questions <strong>1–10</strong>, read the text below and decide which answer (A, B, C or D) best fits each gap. There is an example at the beginning (0).</p>
+
+                <div class="reading-text mb-8">
+                    <h3 class="font-bold text-2xl text-center mb-6 font-serif">Finding the Right Motivational Balance</h3>
+                    <p class="mb-4">
+                        <span class="drop-cap">P</span>sychologists have long studied what drives human behaviour. One key distinction is between intrinsic and extrinsic motivation. When people do something because they <strong>(0) <u>understand</u></strong> it to be inherently enjoyable, they are intrinsically motivated. This often leads to higher levels of creativity and persistence. Conversely, when actions are driven by external rewards, individuals may <strong>(1)</strong> _______ less satisfaction.
+                    </p>
+                    <p class="mb-4">
+                        Recent studies suggest that the relationship between these two types of motivation is more complex than previously thought. For example, employees who <strong>(2)</strong> _______ their work as meaningful tend to perform better, even when external incentives are removed. However, it would be a mistake to <strong>(3)</strong> _______ that extrinsic rewards are always detrimental. In certain contexts, such as routine tasks, they can be quite effective.
+                    </p>
+                    <p class="mb-4">
+                        The challenge lies in the application. A manager who <strong>(4)</strong> _______ that employees are motivated solely by money will likely design an ineffective reward system. Similarly, an educator who <strong>(5)</strong> _______ competition in the classroom may inadvertently reduce students' natural curiosity. What is needed is a nuanced approach that <strong>(6)</strong> _______ the individual’s own values and the nature of the task itself.
+                    </p>
+                    <p>
+                        Researchers <strong>(7)</strong> _______ that even small changes in how a task is presented can shift an individual’s motivational orientation. When people <strong>(8)</strong> _______ a sense of autonomy, they are more likely to engage deeply with an activity. This suggests that fostering internal drive is about creating the right conditions rather than imposing a one-size-fits-all solution. Indeed, those who <strong>(9)</strong> _______ the time to understand what truly inspires them are often the most resilient in the face of challenges. Ultimately, self-awareness is the first step toward harnessing the power of one's own <strong>(10)</strong> _______.
+                    </p>
+                </div>
+
+                <!-- Part 1 Questions -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-lg">
+                    <script>
+                        const p1Options = [
+                            { q: 1, ops: ["experience", "undergo", "realise", "recognise"] },
+                            { q: 2, ops: ["regard", "believe", "assume", "perceive"] },
+                            { q: 3, ops: ["consider", "conclude", "suppose", "assure"] },
+                            { q: 4, ops: ["remains", "holds", "keeps", "stays"] },
+                            { q: 5, ops: ["overestimates", "overuses", "overemphasises", "overtakes"] },
+                            { q: 6, ops: ["considers", "accounts", "allows", "manages"] },
+                            { q: 7, ops: ["claim", "demonstrate", "reveal", "expose"] },
+                            { q: 8, ops: ["feel", "sense", "touch", "detect"] },
+                            { q: 9, ops: ["make", "take", "do", "give"] },
+                            { q: 10, ops: ["propulsion", "momentum", "catalyst", "initiative"] }
+                        ];
+                        const labels = ['A', 'B', 'C', 'D'];
+                        p1Options.forEach(item => {
+                            document.write(`
+                                <div class="bg-gray-50 p-4 border border-gray-200 rounded">
+                                    <span class="font-bold text-[var(--oxford-blue)] mb-2 block">Question ${item.q}</span>
+                                    <div class="grid grid-cols-2 gap-2">
+                            `);
+                            item.ops.forEach((op, idx) => {
+                                document.write(`
+                                        <label class="mcq-option text-base">
+                                            <input type="radio" name="q${item.q}" value="${labels[idx]}">
+                                            <span class="font-bold mr-2">${labels[idx]})</span> ${op}
+                                        </label>
+                                `);
+                            });
+                            document.write(`</div></div>`);
+                        });
+                    </script>
+                </div>
+            </section>
+
+            <!-- PART 2 -->
+            <section class="mb-16">
+                <div class="section-title text-2xl">PART 2: Open Cloze</div>
+                <p class="italic mb-6 text-lg text-gray-700">For questions <strong>11–20</strong>, read the text below and think of the word which best fits each gap. Use <strong>only one word</strong> in each gap.</p>
+
+                <div class="reading-text leading-loose">
+                    <h3 class="font-bold text-2xl text-center mb-6 font-serif">The Evolution of Cultural Traditions</h3>
+                    <p class="mb-4">
+                        Every society has its own unique set of traditions, which have often <strong>(0) <u class="text-[var(--crimson)] uppercase">been</u></strong> in place for centuries. However, the modern world is putting these customs <strong>(11)</strong> <input type="text" name="q11" class="gap-input" spellcheck="false"> unprecedented pressure. As global communication becomes instantaneous, younger generations are <strong>(12)</strong> <input type="text" name="q12" class="gap-input" spellcheck="false"> more exposed to foreign cultures than ever before. Consequently, some traditional practices risk being forgotten.
+                    </p>
+                    <p class="mb-4">
+                        Nonetheless, it would be simplistic to view this <strong>(13)</strong> <input type="text" name="q13" class="gap-input" spellcheck="false"> a purely negative development. In many cases, traditions are not abandoned but rather adapted. They evolve to remain relevant, incorporating new elements <strong>(14)</strong> <input type="text" name="q14" class="gap-input" spellcheck="false"> losing their core identity. A festival might, for example, add a modern musical performance alongside its ancient rituals.
+                    </p>
+                    <p class="mb-4">
+                        The key <strong>(15)</strong> <input type="text" name="q15" class="gap-input" spellcheck="false"> whether a tradition survives often lies in its perceived value. If community members feel that a custom enriches their lives, they will find a way to preserve it. This is <strong>(16)</strong> <input type="text" name="q16" class="gap-input" spellcheck="false"> an active choice; it requires conscious effort and sometimes even deliberate reinvention.
+                    </p>
+                    <p class="mb-4">
+                        <strong>(17)</strong> <input type="text" name="q17" class="gap-input" spellcheck="false"> the help of digital archives, many endangered traditions are now being documented for future generations. While a video recording can never replace the lived experience, it ensures that knowledge is not lost <strong>(18)</strong> <input type="text" name="q18" class="gap-input" spellcheck="false">. Some cultural practitioners have even used social media to teach traditional skills to a global audience, breathing new life into practices that were once in decline.
+                    </p>
+                    <p>
+                        The future of any tradition, then, is not predetermined. It depends <strong>(19)</strong> <input type="text" name="q19" class="gap-input" spellcheck="false"> the collective will of the people who cherish it. In this sense, culture is not a museum piece to be observed <strong>(20)</strong> <input type="text" name="q20" class="gap-input" spellcheck="false"> a distance, but a living conversation between the past and the present.
+                    </p>
+                </div>
+            </section>
+
+            <!-- PART 3 -->
+            <section class="mb-16">
+                <div class="section-title text-2xl">PART 3: Word Formation</div>
+                <p class="italic mb-6 text-lg text-gray-700">For questions <strong>21–30</strong>, read the text below. Use the word given in <strong>capitals</strong> at the end of some of the lines to form a word that fits in the gap in the same line.</p>
+
+                <div class="border border-gray-300 rounded overflow-hidden">
+                    <table class="word-formation-table text-lg">
+                        <tbody>
+                            <tr>
+                                <td colspan="2" class="bg-gray-100 border-b-2 border-gray-300">
+                                    <h3 class="font-bold text-2xl text-center py-2 font-serif">The Psychology of Decision‑Making</h3>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="w-3/4 text-justify">The study of how people make choices has long been a focus of <strong>(0) <u class="text-[var(--crimson)] uppercase">comparative</u></strong> psychology.</td>
+                                <td class="w-1/4 font-bold text-right tracking-wider text-[var(--oxford-blue)]">COMPARE</td>
+                            </tr>
+                            <tr>
+                                <td class="text-justify">However, recent findings suggest that many of our daily decisions are far less rational than we might like to believe. Researchers have observed a cognitive <strong>(21)</strong> <input type="text" name="q21" class="gap-input" spellcheck="false"> when individuals are faced with too many options.</td>
+                                <td class="font-bold text-right tracking-wider text-[var(--oxford-blue)] align-bottom">INCLINE</td>
+                            </tr>
+                            <tr>
+                                <td class="text-justify">This phenomenon, known as “analysis paralysis,” can lead to a complete <strong>(22)</strong> <input type="text" name="q22" class="gap-input" spellcheck="false"> to choose at all.</td>
+                                <td class="font-bold text-right tracking-wider text-[var(--oxford-blue)]">ABLE</td>
+                            </tr>
+                            <tr>
+                                <td class="text-justify pt-6">One <strong>(23)</strong> <input type="text" name="q23" class="gap-input" spellcheck="false"> experiment placed a tasting booth in a supermarket. On one day, shoppers could sample 24 jams; on another, only 6.</td>
+                                <td class="font-bold text-right tracking-wider text-[var(--oxford-blue)] align-bottom">INFLUENCE</td>
+                            </tr>
+                            <tr>
+                                <td class="text-justify">While the larger selection attracted more visitors, those who saw only 6 jams were ten times more likely to make a <strong>(24)</strong> <input type="text" name="q24" class="gap-input" spellcheck="false">.</td>
+                                <td class="font-bold text-right tracking-wider text-[var(--oxford-blue)]">PURCHASE</td>
+                            </tr>
+                            <tr>
+                                <td class="text-justify pt-6">This <strong>(25)</strong> <input type="text" name="q25" class="gap-input" spellcheck="false"> highlights a fundamental truth: choice is not always empowering.</td>
+                                <td class="font-bold text-right tracking-wider text-[var(--oxford-blue)] align-bottom">FIND</td>
+                            </tr>
+                            <tr>
+                                <td class="text-justify">In fact, an <strong>(26)</strong> <input type="text" name="q26" class="gap-input" spellcheck="false"> of options can sometimes lead to dissatisfaction with whatever is finally selected. People often wonder if another choice might have been better, a feeling known as “buyer’s remorse.”</td>
+                                <td class="font-bold text-right tracking-wider text-[var(--oxford-blue)]">ABUNDANT</td>
+                            </tr>
+                            <tr>
+                                <td class="text-justify pt-6">We are <strong>(27)</strong> <input type="text" name="q27" class="gap-input" spellcheck="false"> wired to compare options, but this mechanism can backfire when the number of possibilities exceeds our...</td>
+                                <td class="font-bold text-right tracking-wider text-[var(--oxford-blue)] align-bottom">EVOLVE</td>
+                            </tr>
+                            <tr>
+                                <td class="text-justify">... <strong>(28)</strong> <input type="text" name="q28" class="gap-input" spellcheck="false"> capacity.</td>
+                                <td class="font-bold text-right tracking-wider text-[var(--oxford-blue)]">PROCESS</td>
+                            </tr>
+                            <tr>
+                                <td class="text-justify">The modern world, with its endless streaming services and product varieties, has made this cognitive overload a <strong>(29)</strong> <input type="text" name="q29" class="gap-input" spellcheck="false"> occurrence.</td>
+                                <td class="font-bold text-right tracking-wider text-[var(--oxford-blue)]">COMMON</td>
+                            </tr>
+                            <tr>
+                                <td class="text-justify pt-6">The most effective decision-makers, therefore, are not those who consider every possibility but those who recognise when enough information has been gathered. They understand that <strong>(30)</strong> <input type="text" name="q30" class="gap-input" spellcheck="false"> is often the price of a timely decision.</td>
+                                <td class="font-bold text-right tracking-wider text-[var(--oxford-blue)] align-bottom">PERFECT</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- PART 4 -->
+            <section class="mb-16">
+                <div class="section-title text-2xl">PART 4: Key Word Transformations</div>
+                <p class="italic mb-6 text-lg text-gray-700">For questions <strong>31–40</strong>, complete the second sentence so that it has a similar meaning to the first sentence, using the word given. <strong>Do not change the word given.</strong> You must use <strong>between three and six words</strong>, including the word given.</p>
+
+                <div class="space-y-5 text-lg">
+                    <script>
+                        const part4 = [
+                            { q: 31, src: "I regret not visiting my grandmother more often when I was younger.", word: "WISH", pre: "I", post: "my grandmother more often when I was younger." },
+                            { q: 32, src: "It's possible that he missed the train because he didn't check the timetable.", word: "MIGHT", pre: "He", post: "the train because he didn't check the timetable." },
+                            { q: 33, src: "The manager doesn't allow employees to leave their desks before 5 p.m.", word: "ARE", pre: "Employees", post: "their desks before 5 p.m." },
+                            { q: 34, src: "The report is more thorough than I initially thought.", word: "AS", pre: "The report is not", post: "I initially thought." },
+                            { q: 35, src: "It's almost impossible to find a more dedicated teacher than Ms. Jones.", word: "MOST", pre: "Ms. Jones is", post: "teacher you could ever find." },
+                            { q: 36, src: "The new cinema has very few seats compared to the old one.", word: "FAR", pre: "The new cinema", post: "seats than the old one." },
+                            { q: 37, src: "I'm certain that she didn't see the sign because she was looking at her phone.", word: "HAVE", pre: "She", post: "the sign because she was looking at her phone." },
+                            { q: 38, src: "It was necessary for us to wait for over two hours before we got a table.", word: "HAD", pre: "We", post: "for over two hours before we got a table." },
+                            { q: 39, src: "I started learning Spanish a few months ago, but I still find it very difficult.", word: "BEEN", pre: "Even though I", post: "Spanish for a few months, I still find it very difficult." },
+                            { q: 40, src: "If you keep interrupting me, I won't be able to finish the story.", word: "WILL", pre: "I", post: "the story if you keep interrupting me." }
+                        ];
+
+                        part4.forEach(item => {
+                            document.write(`
+                            <div class="p-5 border border-gray-300 bg-gray-50 rounded shadow-sm relative">
+                                <span class="absolute top-5 left-4 font-bold text-xl text-[var(--oxford-blue)]">${item.q}.</span>
+                                <div class="ml-10">
+                                    <p class="mb-2 text-gray-800">${item.src}</p>
+                                    <p class="font-bold text-[var(--crimson)] tracking-widest my-2">${item.word}</p>
+                                    <div class="flex items-center flex-wrap gap-2 mt-2">
+                                        <span>${item.pre}</span>
+                                        <input type="text" name="q${item.q}" class="gap-input long" spellcheck="false">
+                                        <span>${item.post}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            `);
+                        });
+                    </script>
+                </div>
+            </section>
+
+            <!-- PART 5 -->
+            <section class="mb-10">
+                <div class="section-title text-2xl">PART 5: Multiple Choice Reading</div>
+                <p class="italic mb-6 text-lg text-gray-700">For questions <strong>41–50</strong>, read the text and choose the answer (A, B, C or D) which you think fits best according to the text.</p>
+
+                <div class="grid lg:grid-cols-12 gap-8">
+                    <!-- Reading passage -->
+                    <div class="lg:col-span-7 reading-text text-[1.05rem] lg:sticky lg:top-24 h-max overflow-y-auto" style="max-height: 80vh;">
+                        <h3 class="font-bold text-2xl text-center mb-6 font-serif">A Shift in Perspective</h3>
+                        <p class="mb-4">
+                            <span class="drop-cap">F</span>or much of modern history, education has been conceived as a process of filling a vessel — the student — with knowledge. This “transmission” model assumes that a teacher's primary role is to deliver information, and a student’s is to receive and store it. While efficient for standardised testing, this approach often neglects the cultivation of critical thinking and intrinsic motivation.
+                        </p>
+                        <p class="mb-4">
+                            In response, a new paradigm has been gaining ground: education as the cultivation of a garden. Here, the student is not an empty vessel but a living organism with inherent potential. The teacher's task is not to deposit facts but to create the conditions for growth — providing rich soil (resources), sunlight (guidance), and water (encouragement), while allowing the student to develop in his or her own unique direction.
+                        </p>
+                        <p class="mb-4">
+                            Proponents of this “cultivation” model argue that it better prepares students for the complexities of the 21st century, where the ability to learn, unlearn, and relearn is more valuable than static knowledge. A gardener cannot force a seed to sprout; nor can an educator force genuine understanding. Both require patience, observation, and a deep respect for the natural process of growth.
+                        </p>
+                        <p class="mb-4">
+                            However, critics point to significant practical hurdles. The transmission model is straightforward to implement and assess on a large scale. How does one “measure” curiosity or creativity? And can the cultivation model adequately cover the core knowledge required for specialised fields, such as medicine or engineering? These are not trivial objections.
+                        </p>
+                        <p class="mb-4">
+                            A synthesis may be possible. Perhaps the early years of education are necessarily more transmission-oriented, building a foundational vocabulary and set of facts. Later stages, particularly tertiary education, can then shift towards a cultivation approach, emphasising independent research and critical analysis. The reality, as always, lies somewhere in between the extremes.
+                        </p>
+                        <p>
+                            What is clear is that the metaphor we use matters. Calling a child an “empty vessel” unconsciously shapes how we treat them. Adopting the gardener metaphor does not mean abandoning rigour, but redefining it. The rigorous gardener does not simply pour water; he or she studies the soil, anticipates pests, and prunes with care, always with the goal of fostering robust, independent life. The challenge for modern education is to learn to prune without stifling.
+                        </p>
+                    </div>
+
+                    <!-- Questions -->
+                    <div class="lg:col-span-5 space-y-5">
+                        <script>
+                            const p5Qs = [
+                                { q: 41, txt: "In the first paragraph, the writer suggests that the traditional model of education is", ops: ["entirely without merit.", "primarily focused on developing soft skills.", "effective at preparing students for standardised tests.", "superior to more modern approaches."] },
+                                { q: 42, txt: "The word “inherent” in paragraph 2 is closest in meaning to", ops: ["acquired.", "hidden.", "inborn.", "unlimited."] },
+                                { q: 43, txt: "The writer uses the metaphor of a garden in order to", ops: ["criticise teachers who are not strict enough.", "illustrate an alternative to the traditional model.", "prove that traditional methods are outdated.", "suggest that education should be more entertaining."] },
+                                { q: 44, txt: "What, according to the writer, is a key skill for the 21st century?", ops: ["The ability to retain vast amounts of information.", "The capacity to work independently without guidance.", "The skill of adapting one’s knowledge over time.", "The talent for passing standardised assessments."] },
+                                { q: 45, txt: "The writer mentions medicine and engineering as examples of", ops: ["fields where the cultivation model is already widely used.", "subjects that require a foundation of core knowledge.", "disciplines that have rejected the transmission model.", "areas where creativity is more important than facts."] },
+                                { q: 46, txt: "The word “trivial” in paragraph 4 is closest in meaning to", ops: ["unimportant.", "difficult.", "complex.", "theoretical."] },
+                                { q: 47, txt: "The writer’s attitude towards the two models can best be described as", ops: ["entirely in favour of the cultivation model.", "completely opposed to the transmission model.", "seeking a middle ground between the two.", "convinced that neither model has any value."] },
+                                { q: 48, txt: "What does the writer imply about the metaphor we use for education?", ops: ["It is irrelevant to actual teaching methods.", "It influences our attitudes and practices.", "It is a topic that few educators have considered.", "It should be chosen for its aesthetic appeal."] },
+                                { q: 49, txt: "The phrase “prune without stifling” in the final paragraph suggests that educators should", ops: ["remove all obstacles from a student’s path.", "provide discipline in a way that still allows growth.", "avoid giving any negative feedback to students.", "focus exclusively on academic content."] },
+                                { q: 50, txt: "Which of the following best summarises the writer’s overall argument?", ops: ["The cultivation model should replace the transmission model entirely.", "Both models are flawed and a completely new system is needed.", "A combined approach is likely the most effective way forward.", "The transmission model has proven its worth and should be kept as is."] }
+                            ];
+
+                            p5Qs.forEach(item => {
+                                document.write(`
+                                <div class="bg-gray-50 p-4 border border-gray-200 rounded">
+                                    <span class="font-bold text-lg text-[var(--oxford-blue)] block mb-1">Question ${item.q}</span>
+                                    <p class="mb-3 text-gray-800">${item.txt}</p>
+                                    <div class="flex flex-col gap-2">
+                                `);
+                                item.ops.forEach((op, idx) => {
+                                    document.write(`
+                                        <label class="mcq-option text-sm">
+                                            <input type="radio" name="q${item.q}" value="${labels[idx]}">
+                                            <span class="font-bold mr-2">${labels[idx]})</span> ${op}
+                                        </label>
+                                    `);
+                                });
+                                document.write(`</div></div>`);
+                            });
+                        </script>
+                    </div>
+                </div>
+            </section>
+
+            <div class="mt-12 pt-8 border-t-2 border-dashed border-gray-400 text-center">
+                <p class="mb-4 text-gray-600 italic">Please review all answers before submission. Auto-grading and report generation will follow.</p>
+                <button type="button" onclick="submitExam()" class="bg-[var(--oxford-blue)] hover:bg-blue-900 text-white font-bold py-4 px-16 rounded text-2xl transition-all shadow-xl uppercase tracking-widest">
+                    Submit Examination
+                </button>
+            </div>
+        </form>
+    </main>
+
+    <!-- Results & Download Modal -->
+    <div id="results-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden w-full h-full p-4">
+        <div class="bg-white rounded shadow-2xl max-w-4xl w-full border-t-8 border-[var(--crimson)] flex flex-col max-h-[90vh] overflow-hidden">
+            
+            <div class="p-8 pb-4 border-b border-gray-200 text-center bg-gray-50 shrink-0">
+                <h2 class="text-3xl font-bold text-[var(--oxford-blue)] mb-2 uppercase">Examination Assessed</h2>
+                <p class="text-gray-600 italic mb-6">Candidate: <span id="modal-candidate-name" class="font-bold text-gray-800"></span></p>
+                
+                <div class="flex justify-center space-x-8">
+                    <div class="bg-white border border-gray-300 rounded-lg px-10 py-5 shadow-sm text-center">
+                        <span class="text-gray-500 font-bold uppercase tracking-widest text-xs block mb-1">Total Score</span>
+                        <div class="text-5xl font-bold text-[var(--oxford-blue)]" id="final-score">0 / 50</div>
+                    </div>
+                    <div class="bg-white border border-gray-300 rounded-lg px-10 py-5 shadow-sm flex flex-col justify-center items-center">
+                        <span class="text-gray-500 font-bold uppercase tracking-widest text-xs block mb-1">CEFR Estimate</span>
+                        <div id="cefr-grade" class="text-3xl font-bold text-[var(--crimson)]"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-8 overflow-y-auto flex-1">
+                <h3 class="font-bold text-[var(--oxford-blue)] mb-6 text-xl border-b pb-2 uppercase tracking-wide">Sectional Mastery Breakdown</h3>
+                <div id="performance-bars" class="space-y-6">
+                    <!-- Progress bars injected via JS -->
+                </div>
+            </div>
+
+            <div class="p-6 bg-[#f0ebd8] border-t border-gray-300 text-center shrink-0">
+                <p class="text-gray-800 mb-4 font-bold">
+                    Your automated pedagogical report is ready. It contains an item-by-item error analysis and a custom 2-month lesson plan.
+                </p>
+                <button onclick="downloadWordReport()" class="bg-green-700 hover:bg-green-800 text-white font-bold py-3 px-8 rounded shadow flex items-center justify-center mx-auto transition-colors">
+                    <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    Download Analytics & 2-Month Lesson Plan (.doc)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Answer Key based on the provided sample paper
+        const answerKey = {
+            q1: "A", q2: "D", q3: "B", q4: "B", q5: "C", q6: "A", q7: "B", q8: "A", q9: "B", q10: "B",
+            q11: ["under"], q12: ["being"], q13: ["as"], q14: ["without"], q15: ["to"], 
+            q16: ["not"], q17: ["with"], q18: ["entirely", "completely"], q19: ["on", "upon"], q20: ["from"],
+            q21: ["inclination"], q22: ["inability"], q23: ["influential"], q24: ["purchase"], q25: ["finding"], 
+            q26: ["abundance"], q27: ["evolutionarily"], q28: ["processing"], q29: ["common"], q30: ["perfection"],
+            q31: ["wish i had visited"], 
+            q32: ["might have missed"], 
+            q33: ["are not allowed to leave", "aren't allowed to leave"], 
+            q34: ["as thorough as"], 
+            q35: ["the most dedicated"], 
+            q36: ["has far fewer"], 
+            q37: ["can't have seen", "cannot have seen", "couldn't have seen", "could not have seen"], 
+            q38: ["had to wait"], 
+            q39: ["have been learning"], 
+            q40: ["won't be able to finish", "will not be able to finish"],
+            q41: "C", q42: "C", q43: "B", q44: "C", q45: "B", q46: "A", q47: "C", q48: "B", q49: "B", q50: "C"
+        };
+
+        const sections = {
+            "Part 1: Multiple-Choice Cloze": { ids: Array.from({length: 10}, (_, i) => `q${i+1}`), total: 10, target: "Vocabulary & Lexico-grammar" },
+            "Part 2: Open Cloze": { ids: Array.from({length: 10}, (_, i) => `q${i+11}`), total: 10, target: "Grammar & Prepositions" },
+            "Part 3: Word Formation": { ids: Array.from({length: 10}, (_, i) => `q${i+21}`), total: 10, target: "Morphology & Affixation" },
+            "Part 4: Key Word Transformation": { ids: Array.from({length: 10}, (_, i) => `q${i+31}`), total: 10, target: "Syntactic Paraphrasing" },
+            "Part 5: Multiple Choice Reading": { ids: Array.from({length: 10}, (_, i) => `q${i+41}`), total: 10, target: "Detailed Reading Comprehension" }
+        };
+
+        let timeRemaining = 40 * 60; // 40 mins
+        let timerInterval;
+        let gradingData = {};
+        let candidateName = "";
+
+        function startExam() {
+            candidateName = document.getElementById('candidate-name').value.trim();
+            if (!candidateName) {
+                alert("Please enter your name to begin.");
+                return;
+            }
+            
+            document.getElementById('display-name').innerText = candidateName;
+            document.getElementById('start-screen').style.display = 'none';
+            document.getElementById('exam-header').classList.remove('hidden');
+            document.getElementById('exam-content').classList.remove('hidden');
+            
+            // Start Timer
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                let m = Math.floor(timeRemaining / 60);
+                let s = timeRemaining % 60;
+                
+                const timerEl = document.getElementById('timer-display');
+                const timerBox = document.getElementById('timer-box');
+                timerEl.innerText = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+                
+                if (timeRemaining <= 300 && !timerBox.classList.contains('timer-alert')) {
+                    timerBox.classList.add('timer-alert');
+                }
+                
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    submitExam();
+                }
+            }, 1000);
+        }
+
+        function isCorrectAnswer(id, userVal) {
+            let expected = answerKey[id];
+            if (Array.isArray(expected)) {
+                // Text input
+                userVal = userVal.trim().toLowerCase().replace(/\s+/g, ' ');
+                return expected.some(ans => ans.toLowerCase() === userVal);
+            } else {
+                // MCQ
+                return userVal === expected;
+            }
+        }
+
+        function submitExam() {
+            clearInterval(timerInterval);
+            const form = document.getElementById('exam-form');
+            const formData = new FormData(form);
+            
+            let totalScore = 0;
+            let sectionResults = {};
+
+            for (let sec in sections) {
+                sectionResults[sec] = { correct: 0, total: sections[sec].total, errors: [] };
+            }
+
+            for (let i = 1; i <= 50; i++) {
+                let qid = `q${i}`;
+                let userVal = formData.get(qid) || "";
+                let isCorrect = isCorrectAnswer(qid, userVal);
+                
+                if (isCorrect) totalScore++;
+
+                // Map to section
+                for (let sec in sections) {
+                    if (sections[sec].ids.includes(qid)) {
+                        if (isCorrect) {
+                            sectionResults[sec].correct++;
+                        } else {
+                            sectionResults[sec].errors.push({
+                                id: qid, 
+                                given: userVal || "(No Answer)", 
+                                expected: Array.isArray(answerKey[qid]) ? answerKey[qid][0].toUpperCase() : answerKey[qid]
+                            });
+                        }
+                        break;
+                    }
+                }
+            }
+
+            // CEFR Logic (Approximate for 50 items)
+            let cefr = "";
+            if (totalScore >= 40) cefr = "C1+ (Grade A)";
+            else if (totalScore >= 35) cefr = "C1 (Grade B)";
+            else if (totalScore >= 30) cefr = "C1 (Grade C)";
+            else if (totalScore >= 23) cefr = "B2";
+            else cefr = "< B2";
+
+            gradingData = {
+                candidate: candidateName,
+                totalScore: totalScore,
+                cefr: cefr,
+                percentage: (totalScore / 50) * 100,
+                sections: sectionResults
+            };
+
+            showModal();
+        }
+
+        function showModal() {
+            document.getElementById('exam-header').classList.add('hidden');
+            document.getElementById('exam-content').classList.add('hidden');
+            document.getElementById('results-modal').style.display = 'flex';
+            
+            document.getElementById('modal-candidate-name').innerText = gradingData.candidate;
+            document.getElementById('final-score').innerText = `${gradingData.totalScore} / 50`;
+            document.getElementById('cefr-grade').innerText = gradingData.cefr;
+
+            const barsContainer = document.getElementById('performance-bars');
+            barsContainer.innerHTML = '';
+
+            for (const [sec, data] of Object.entries(gradingData.sections)) {
+                let percent = (data.correct / data.total) * 100;
+                let colorClass = percent >= 80 ? 'bg-green-600' : (percent >= 60 ? 'bg-yellow-500' : 'bg-red-600');
+                
+                barsContainer.innerHTML += `
+                    <div>
+                        <div class="flex justify-between text-sm mb-2">
+                            <div>
+                                <span class="font-bold text-gray-800 text-base">${sec}</span>
+                                <span class="text-gray-500 text-xs ml-2 hidden sm:inline">(${sections[sec].target})</span>
+                            </div>
+                            <span class="font-bold text-gray-700">${data.correct}/${data.total} (${Math.round(percent)}%)</span>
+                        </div>
+                        <div class="progress-bar-bg border border-gray-300">
+                            <div class="progress-bar-fill ${colorClass}" style="width: 0%"></div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Trigger animation
+            setTimeout(() => {
+                const bars = document.querySelectorAll('.progress-bar-fill');
+                let i = 0;
+                for (const sec in gradingData.sections) {
+                    let percent = (gradingData.sections[sec].correct / gradingData.sections[sec].total) * 100;
+                    bars[i].style.width = `${percent}%`;
+                    i++;
+                }
+            }, 100);
+        }
+
+        function generateWordDocument() {
+            let html = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+                <head>
+                    <meta charset='utf-8'>
+                    <title>CAE Diagnostic Report - ${gradingData.candidate}</title>
+                    <style>
+                        body { font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000; }
+                        h1 { color: #002147; text-align: center; border-bottom: 2px solid #8a1538; padding-bottom: 10px; text-transform: uppercase;}
+                        h2 { color: #002147; font-size: 16pt; margin-top: 30px; border-bottom: 1px solid #ccc; padding-bottom: 5px;}
+                        h3 { color: #8a1538; font-size: 14pt; }
+                        .info-box { background-color: #f8f9fa; padding: 20px; border: 2px solid #002147; text-align: center; margin-bottom: 20px;}
+                        .score { font-size: 26pt; font-weight: bold; color: #8a1538; }
+                        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+                        th, td { border: 1px solid #aaa; padding: 10px; text-align: left; vertical-align: top; }
+                        th { background-color: #002147; color: white; }
+                        .strength { color: green; font-weight: bold; }
+                        .weakness { color: red; font-weight: bold; }
+                        .lesson-plan { background-color: #fdfbf7; padding: 15px; border-left: 5px solid #002147; margin-top:15px; }
+                    </style>
+                </head>
+                <body>
+                    <h1>C1 Advanced: Diagnostic & Pedagogical Report</h1>
+                    
+                    <div class="info-box">
+                        <p style="font-size: 14pt;"><strong>Candidate Name:</strong> ${gradingData.candidate}</p>
+                        <p><strong>Assessment:</strong> Reading & Use of English (Sample Paper 1) | <strong>Date:</strong> ${new Date().toLocaleDateString()}</p>
+                        <p>Total Score: <span class="score">${gradingData.totalScore} / 50</span> (${Math.round(gradingData.percentage)}%)</p>
+                        <p style="font-size: 14pt; font-weight: bold;">CEFR Estimate: ${gradingData.cefr}</p>
+                    </div>
+                    
+                    <h2>1. Sectional Overview & Error Analysis</h2>
+                    <table>
+                        <tr>
+                            <th>Section (Skill Target)</th>
+                            <th>Score</th>
+                            <th>Status</th>
+                            <th>Specific Item Errors</th>
+                        </tr>
+            `;
+
+            for (const [sec, data] of Object.entries(gradingData.sections)) {
+                let percent = (data.correct / data.total) * 100;
+                let status = percent >= 80 ? '<span class="strength">Strength</span>' : (percent >= 60 ? 'Satisfactory' : '<span class="weakness">Needs Improvement</span>');
+                
+                let errorDetails = "None. Flawless execution.";
+                if (data.errors.length > 0) {
+                    errorDetails = `<ul style="margin:0; padding-left: 15px;">`;
+                    data.errors.forEach(err => {
+                        errorDetails += `<li><strong>Q${err.id.replace('q','')}:</strong> Wrote <em>"${err.given}"</em> -> Expected: <strong>${err.expected}</strong></li>`;
+                    });
+                    errorDetails += `</ul>`;
+                }
+
+                html += `
+                        <tr>
+                            <td width="25%"><strong>${sec}</strong><br><span style="font-size:10pt; color:#555;">${sections[sec].target}</span></td>
+                            <td width="15%" style="text-align:center; font-weight:bold;">${data.correct}/${data.total}<br>(${Math.round(percent)}%)</td>
+                            <td width="15%" style="text-align:center;">${status}</td>
+                            <td width="45%">${errorDetails}</td>
+                        </tr>
+                `;
+            }
+
+            html += `
+                    </table>
+
+                    <h2>2. Two-Month Custom Lesson Plan (8 Weeks)</h2>
+                    <p>Based on the quantitative error analysis above, the following pedagogical focus is recommended to elevate the candidate's performance towards C1/C2 proficiency.</p>
+            `;
+
+            // Logic to dynamically construct the 2-month lesson plan based on weaknesses
+            let week = 1;
+            
+            if (gradingData.sections["Part 1: Multiple-Choice Cloze"].correct < 7) {
+                html += `
+                <div class="lesson-plan">
+                    <h3>Weeks ${week}-${week+1}: Lexical Chunks & Collocations (Part 1 Focus)</h3>
+                    <p><strong>Diagnosis:</strong> The candidate struggles with word partnerships and nuanced vocabulary.</p>
+                    <p><strong>Action Plan:</strong> Implement a vocabulary journal focusing on verb+noun and adjective+preposition collocations. Practice identifying semantic differences between near-synonyms (e.g., 'regard' vs 'perceive').</p>
+                </div>`; 
+                week += 2;
+            }
+            
+            if (gradingData.sections["Part 2: Open Cloze"].correct < 7 && week <= 7) {
+                html += `
+                <div class="lesson-plan">
+                    <h3>Weeks ${week}-${week+1}: Grammatical Glue & Prepositions (Part 2 Focus)</h3>
+                    <p><strong>Diagnosis:</strong> Errors indicate a lack of structural awareness regarding auxiliary verbs, pronouns, and dependent prepositions.</p>
+                    <p><strong>Action Plan:</strong> Focus on linking words (contrast, addition) and prepositional phrases. Assign exercises requiring students to fill gaps without multiple choices to build grammatical instinct.</p>
+                </div>`; 
+                week += 2;
+            }
+            
+            if (gradingData.sections["Part 3: Word Formation"].correct < 7 && week <= 7) {
+                html += `
+                <div class="lesson-plan">
+                    <h3>Weeks ${week}-${week+1}: Affixation & Morphology (Part 3 Focus)</h3>
+                    <p><strong>Diagnosis:</strong> The candidate is losing marks on word-building, likely due to spelling or not recognizing negative prefixes.</p>
+                    <p><strong>Action Plan:</strong> Study common suffixes for nouns (e.g., -ance, -ity, -ment) and negative prefixes (in-, un-, dis-). Ensure the candidate reads the whole sentence to determine if the word needs to be negative or plural.</p>
+                </div>`; 
+                week += 2;
+            }
+            
+            if (gradingData.sections["Part 4: Key Word Transformation"].correct < 7 && week <= 7) {
+                html += `
+                <div class="lesson-plan">
+                    <h3>Weeks ${week}-${week+1}: Syntactic Agility (Part 4 Focus)</h3>
+                    <p><strong>Diagnosis:</strong> Difficulty in paraphrasing complex ideas while maintaining exact meaning and adhering to word limits.</p>
+                    <p><strong>Action Plan:</strong> Intensive drill on C1 grammar structures: Unreal past (I wish I had), Modal perfects (must have done), Comparatives (not as...as), and Inversions (Hardly had...).</p>
+                </div>`; 
+                week += 2;
+            }
+
+            if (gradingData.sections["Part 5: Multiple Choice Reading"].correct < 7 && week <= 7) {
+                html += `
+                <div class="lesson-plan">
+                    <h3>Weeks ${week}-${week+1}: Advanced Reading Comprehension (Part 5 Focus)</h3>
+                    <p><strong>Diagnosis:</strong> Challenges in grasping implied meaning, writer's attitude, or text organization.</p>
+                    <p><strong>Action Plan:</strong> Engage with long-form articles (e.g., The Economist, The Guardian). Practice identifying the main idea vs supporting details, and recognizing metaphor and tone.</p>
+                </div>`; 
+                week += 2;
+            }
+
+            // If the student scored very highly, fill the remaining weeks with advanced material
+            if (week <= 7) {
+                 html += `
+                <div class="lesson-plan">
+                    <h3>Weeks ${week}-8: C2 Proficiency Bridge & Authentic Output</h3>
+                    <p><strong>Diagnosis:</strong> The candidate has demonstrated strong foundational C1 skills and requires challenging, authentic material to avoid plateauing.</p>
+                    <p><strong>Action Plan:</strong> Move beyond grammar drills. Focus on productive skills (Writing and Speaking) using the advanced vocabulary and structures mastered in the Reading & Use of English paper. Introduce C2 level texts for analysis.</p>
+                </div>`;
+            }
+
+            html += `
+                    <br><br>
+                    <hr>
+                    <p style="text-align: center; color: #555; font-size: 10pt; margin-top: 20px;">
+                        <em>Generated automatically by the C1 Academic Evaluation Engine for educator planning purposes.</em>
+                    </p>
+                </body>
+                </html>
+            `;
+            return html;
+        }
+
+        function downloadWordReport() {
+            const htmlContent = generateWordDocument();
+            const blob = new Blob(['\ufeff', htmlContent], { type: 'application/msword' });
+            
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            const safeName = gradingData.candidate.replace(/[^a-z0-9]/gi, '_').toLowerCase() || 'student';
+            link.href = url;
+            link.download = `C1_Diagnostic_Report_${safeName}.doc`;
+            
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
